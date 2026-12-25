@@ -1,0 +1,10 @@
+TeleprompterClone.xcodeproj/
+Sources/Info.plist
+build/
+DerivedData/
+Payload/
+*.ipa
+artifacts/
+*.xcuserstate
+xcuserdata/
+.DS_Store
