@@ -309,7 +309,12 @@ struct ScriptEditorView: View {
                 draft.body = attr.string
                 if draft.title.trimmingCharacters(in: .whitespaces).isEmpty { draft.title = name }
             } else {
-                let text = (try? String(contentsOf: url, encoding: .utf8)) ?? (try String(contentsOf: url, encoding: .isoLatin1))
+                let text: String
+                if let utf8 = try? String(contentsOf: url, encoding: .utf8) {
+                    text = utf8
+                } else {
+                    text = try String(contentsOf: url, encoding: .isoLatin1)
+                }
                 draft.body = text
                 draft.richRTF = nil
                 if draft.title.trimmingCharacters(in: .whitespaces).isEmpty { draft.title = name }
